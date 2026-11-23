@@ -26,7 +26,15 @@ export class FriendsService{
         }
 
         //notification to create/update notification
-        this.sendFriendRequestNotification(requestData.id, friendUserId, friendUserName)
+        try {
+            await this.sendFriendRequestNotification(
+                requestData.id,
+                friendUserId,
+                friendUserName
+            );
+        } catch (error) {
+            console.error("Friend request notification failed:", error);
+        }
 
 
         return requestData
@@ -36,14 +44,15 @@ export class FriendsService{
 
     async sendFriendRequestNotification(friendRequestId: string, friendUserId: string, friendUsername: string){
 
-        const {data, error} = await this.supabase.client.from("user_notification_settings").select("friends").eq("user_id", friendUserId).single()
+        const {data, error} = await this.supabase.client.from("user_notification_settings").select("friend_requests").eq("user_id", friendUserId).single()
 
         if(error){
             throw error
         }
 
-        const friends = data
-        if(friends){
+        console.log(data)
+
+        if(data?.friend_requests){
             var title = friendUsername + " sent you a friend request"
             var body = "Click to accept"
 
@@ -106,7 +115,7 @@ export class FriendsService{
                 throw updateFriendToUserError
             }
 
-            this.sendAcceptFriendRequestNotification(updateUserToFriendData.id, friendId, friendUsername)
+            await this.sendAcceptFriendRequestNotification(updateUserToFriendData.id, friendId, friendUsername)
             data = updateUserToFriendData
             
 
@@ -142,7 +151,7 @@ export class FriendsService{
 
             data = createUserToFriendData
 
-            this.sendAcceptFriendRequestNotification(createUserToFriendData.id, friendId, friendUsername)
+            await this.sendAcceptFriendRequestNotification(createUserToFriendData.id, friendId, friendUsername)
         }
 
         //delete friend request
@@ -157,14 +166,13 @@ export class FriendsService{
 
     async sendAcceptFriendRequestNotification(friendId: string, friendUserId: string, friendUsername: string){
 
-        const {data, error} = await this.supabase.client.from("user_notification_settings").select("friends").eq("user_id", friendUserId).single()
+        const {data, error} = await this.supabase.client.from("user_notification_settings").select("friend_requests").eq("user_id", friendUserId).single()
 
         if(error){
             throw error
         }
 
-        const friends = data
-        if(friends){
+        if(data?.friend_requests){
             var title = friendUsername + " accepted your friend reqeust"
             var body = ""
 
@@ -176,7 +184,7 @@ export class FriendsService{
 
     async denyFriendRequest(friendRequestId){
 
-        this.deleteFriendRequest(friendRequestId)
+        await this.deleteFriendRequest(friendRequestId)
 
 
     }
@@ -192,6 +200,7 @@ export class FriendsService{
             .single()
 
         if(updateUserToFriendError){
+            console.error("Notification error:", JSON.stringify(updateUserToFriendError, null, 2));
             throw updateUserToFriendError
         }
 
@@ -202,6 +211,7 @@ export class FriendsService{
             .eq("friend_id", userId)
 
         if(updateFriendToUserError){
+            console.error("Notification error:", JSON.stringify(updateUserToFriendError, null, 2));
             throw updateFriendToUserError
         }
 

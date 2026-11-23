@@ -133,6 +133,13 @@ export class PostService{
 
         for(let friend of friends){
 
+            var title = m.username + " posted"
+            var text = "@ " + longitude + ", " + latitude
+
+            await this.notificationService.createNotification(friend.user_id,title, text, postId, "post")
+
+            //idk what this does
+
             const {data, error} = await this.supabase.client.from("user_notification_settings").select("trips").eq("user_id", friend.friend_id).single()
 
             if(error){
@@ -144,7 +151,7 @@ export class PostService{
                 var title = m.username + " posted"
                 var text = "@ " + longitude + ", " + latitude
 
-                await this.notificationService.createNotification(friend.user_id,title, text, postId, "post")
+                //await this.notificationService.createNotification(friend.user_id,title, text, postId, "post")
             }
 
             

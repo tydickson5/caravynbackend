@@ -73,17 +73,26 @@ export default function TermsOfServicePage() {
         <div className="mb-12 p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/80 border border-gray-200/80 dark:border-zinc-800 shadow-sm backdrop-blur-sm">
           <h2 className="text-base font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
             <span>⚖️</span>
-            <span>Summary of Key Terms</span>
+            <span>Summary of Key Terms (Apple Guideline 1.2 Compliance)</span>
           </h2>
           <ul className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2 leading-relaxed">
             <li>
+              • <strong>Mandatory EULA Agreement:</strong> All users must agree to these Terms before creating an account, posting content, or using the Caravyn iOS app.
+            </li>
+            <li>
+              • <strong>Zero Tolerance for Objectionable Content or Abusive Users:</strong> There is strictly no tolerance for hate speech, harassment, nudity, violence, defamatory material, or abusive users.
+            </li>
+            <li>
+              • <strong>Content Filtering:</strong> Caravyn implements filtering methods to detect and prevent objectionable content from appearing on the platform.
+            </li>
+            <li>
+              • <strong>Flagging & Blocking Mechanisms:</strong> Users can flag/report any objectionable content and block abusive users directly within the app.
+            </li>
+            <li>
+              • <strong>24-Hour Removal & Ejection Guarantee:</strong> Caravyn acts on objectionable content reports within 24 hours by removing the offending content and ejecting the user who provided it.
+            </li>
+            <li>
               • <strong>Content Ownership:</strong> You retain ownership of your photos, itinerary stories, and reviews. You grant Caravyn a non-exclusive license to host and display them within the service.
-            </li>
-            <li>
-              • <strong>Zero Tolerance for Objectionable Content:</strong> In accordance with Apple App Store policies, abusive behavior, hate speech, harassment, illegal content, and explicit material are strictly prohibited and will result in immediate removal and account termination.
-            </li>
-            <li>
-              • <strong>Travel & Navigation Safety:</strong> Routes, trail coordinates, travel advice, and pins are provided for informational and sharing purposes. You are responsible for your own safety and verifying local conditions.
             </li>
             <li>
               • <strong>Self-Service Account Deletion:</strong> You can delete your account and all associated data at any time directly within the iOS app settings.
@@ -96,16 +105,19 @@ export default function TermsOfServicePage() {
           {/* Section 1 */}
           <section className="space-y-3">
             <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              1. Acceptance of Terms
+              1. Acceptance of Terms (EULA)
             </h2>
             <p>
-              These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;) and Caravyn (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) regarding your use of the Caravyn iOS mobile application available on the Apple App Store, the Caravyn website (caravyn.com), and associated features (collectively, the &ldquo;Services&rdquo;).
+              These Terms of Service and End User License Agreement (&ldquo;Terms&rdquo; or &ldquo;EULA&rdquo;) constitute a legally binding agreement between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;) and Caravyn (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) regarding your use of the Caravyn iOS mobile application available on the Apple App Store, the Caravyn website (caravyn.com), and associated features (collectively, the &ldquo;Services&rdquo;).
             </p>
             <p>
-              By downloading, installing, registering for, or using the Caravyn iOS app or website, you agree to be bound by these Terms and our{' '}
+              <strong>Mandatory Agreement:</strong> All users are required to agree to these Terms (EULA) prior to creating an account, posting content, or using the Caravyn application. By downloading, installing, registering for, or using the Caravyn iOS app or website, you confirm that you have read, understood, and unconditionally agree to be bound by these Terms and our{' '}
               <Link href="/privacy" className="text-[#4B2492] dark:text-purple-400 font-medium hover:underline">
                 Privacy Policy
-              </Link>. If you do not agree to these Terms, you must not download, access, or use the Services.
+              </Link>.
+            </p>
+            <p>
+              <strong>These terms make it strictly clear that there is no tolerance for objectionable content or abusive users.</strong> If you do not agree to these Terms, you must not download, access, or use the Services.
             </p>
           </section>
 
@@ -165,44 +177,99 @@ export default function TermsOfServicePage() {
             </ul>
           </section>
 
-          {/* Section 4: User-Generated Content & Apple UGC Policy */}
-          <section className="space-y-3">
+          {/* Section 4: User-Generated Content & Apple Guideline 1.2 Compliance */}
+          <section className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              4. User-Generated Content (UGC) & Community Standards
+              4. User-Generated Content (UGC) & Apple Guideline 1.2 Compliance
             </h2>
             <p>
-              Caravyn enables users to create, post, and share itineraries, geographic pins, captions, photos, and video media (&ldquo;User Content&rdquo;).
+              Caravyn enables users to create, post, and share travel itineraries, geographic map pins, captions, photos, video media, and comments (&ldquo;User Content&rdquo;). To ensure a safe and respectful community, Caravyn complies strictly with <strong>Apple App Store Review Guideline 1.2 (Safety - User-Generated Content)</strong>.
             </p>
 
-            <div className="p-5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-xs sm:text-sm space-y-2">
-              <h3 className="font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
+            {/* Precaution 1: Agreement & Zero Tolerance */}
+            <div className="p-5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-xs sm:text-sm space-y-3">
+              <h3 className="font-bold text-gray-900 dark:text-white flex items-center gap-1.5 text-sm sm:text-base">
                 <span>🚫</span>
-                <span>Zero Tolerance Policy for Objectionable Content & Abuse</span>
+                <span>4.1 Zero Tolerance for Objectionable Content or Abusive Users</span>
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                In strict compliance with Apple App Store Guideline 1.2, <strong>there is zero tolerance for objectionable content, harassment, or abusive users on Caravyn</strong>.
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                Users are required to agree to these Terms (EULA), and these Terms make it unequivocally clear: <span className="underline">there is zero tolerance for objectionable content or abusive users</span> on Caravyn.
               </p>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                You agree that you will not post, upload, transmit, or share any content that:
+                You strictly agree that you will not upload, post, transmit, or share any User Content that:
               </p>
               <ul className="list-disc list-inside space-y-1 pl-2 text-gray-700 dark:text-gray-300">
-                <li>Is defamatory, libelous, harassing, threatening, abusive, or discriminatory based on race, religion, gender, sexual orientation, disability, or national origin.</li>
-                <li>Contains explicit nudity, pornography, sexually suggestive depictions, or graphic violence.</li>
-                <li>Promotes illegal acts, dangerous activities, trespassing on private property, or self-harm.</li>
-                <li>Infringes upon any third party&rsquo;s copyright, trademark, privacy, or publicity rights.</li>
-                <li>Contains spam, unsolicited commercial advertisements, phishing, or malware.</li>
+                <li>Is defamatory, libelous, harassing, threatening, abusive, stalking, or promotes bullying.</li>
+                <li>Contains hate speech or discriminates based on race, ethnicity, religion, gender, sexual orientation, disability, or national origin.</li>
+                <li>Depicts nudity, pornography, sexually explicit or suggestive material, or graphic violence.</li>
+                <li>Promotes illegal acts, unlawful conduct, dangerous activities, trespassing on private property, or self-harm.</li>
+                <li>Infringes upon any third party&rsquo;s copyright, trademark, privacy, publicity, or intellectual property rights.</li>
+                <li>Contains unsolicited commercial advertising, spam, phishing, scams, or malicious code.</li>
+              </ul>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                Any user engaging in abusive behavior, harassment, or posting objectionable content will be subject to immediate disciplinary action up to and including permanent ejection from the platform.
+              </p>
+            </div>
+
+            {/* Precaution 2: Method for Filtering Objectionable Content */}
+            <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-gray-200/80 dark:border-zinc-800 text-xs sm:text-sm space-y-2">
+              <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                <span>🛡️</span>
+                <span>4.2 Method for Filtering Objectionable Content</span>
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                Caravyn implements automated and proactive content filtering methods to screen text, trip titles, captions, and media for objectionable, profane, abusive, or inappropriate material before or upon publication.
+              </p>
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                Content detected by our filtering systems as violating our community guidelines will be automatically blocked, hidden, or submitted to administrative review prior to being visible to other users.
+              </p>
+            </div>
+
+            {/* Precaution 3: Mechanism for Users to Flag Content & Block Users */}
+            <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-gray-200/80 dark:border-zinc-800 text-xs sm:text-sm space-y-2">
+              <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                <span>🚩</span>
+                <span>4.3 Mechanisms to Flag Objectionable Content and Block Abusive Users</span>
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                Caravyn provides accessible, built-in mechanisms directly within the iOS mobile application and website:
+              </p>
+              <ul className="list-disc list-inside space-y-1.5 pl-2 text-gray-600 dark:text-gray-300">
+                <li>
+                  <strong>Flagging/Reporting Content:</strong> Any user can report or flag objectionable content (trips, posts, photos, or comments) directly in the app by tapping the &ldquo;Report&rdquo; or &ldquo;Flag&rdquo; option associated with the post. Users may specify the reason for the report (e.g., Harassment, Inappropriate Media, Spam, Hate Speech).
+                </li>
+                <li>
+                  <strong>Blocking Abusive Users:</strong> Users can block any other user immediately from their profile or post. Blocking a user instantly hides all their past and future content from your view and prevents them from interacting with your profile or trips.
+                </li>
               </ul>
             </div>
 
-            <div className="space-y-2 pt-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-              <h3 className="font-bold text-gray-900 dark:text-white text-base">
-                Reporting & Moderation Mechanism:
+            {/* Precaution 4: 24-Hour Removal & Ejection Guarantee */}
+            <div className="p-5 rounded-2xl bg-red-500/10 dark:bg-red-500/15 border border-red-500/30 text-xs sm:text-sm space-y-2">
+              <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                <span>⏱️</span>
+                <span>4.4 Action on Objectionable Content Reports Within 24 Hours</span>
               </h3>
-              <p>
-                Caravyn provides in-app reporting tools that allow any user to flag objectionable content or block abusive accounts immediately.
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                Caravyn moderates and acts on all objectionable content reports within 24 hours.
               </p>
-              <p>
-                Our moderation team reviews flagged content promptly. We reserve the right to remove any offending User Content and suspend or permanently terminate the account of any user who violates these Community Standards, without prior notice.
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                Upon receiving a report from a user, our moderation team will investigate the complaint and take the following mandatory actions within 24 hours:
+              </p>
+              <ol className="list-decimal list-inside space-y-1 pl-2 text-gray-700 dark:text-gray-300">
+                <li>
+                  <strong>Remove the offending content:</strong> The reported content will be permanently removed from Caravyn so that it is no longer viewable or accessible by anyone.
+                </li>
+                <li>
+                  <strong>Eject the offending user:</strong> The user account that provided the offending content will be ejected (terminated and permanently banned) from Caravyn.
+                </li>
+              </ol>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-xs">
+                Users may also submit urgent moderation reports directly to our safety team at{' '}
+                <a href="mailto:support@caravyn.com" className="text-[#4B2492] dark:text-purple-400 font-semibold underline">
+                  support@caravyn.com
+                </a>{' '}
+                with the subject line &ldquo;Safety / Content Report&rdquo;.
               </p>
             </div>
           </section>
