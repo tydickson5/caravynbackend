@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -16,22 +17,13 @@ export default function PrivacyPolicyPage() {
       <header className="sticky top-0 z-50 w-full border-b border-gray-200/80 dark:border-zinc-800/80 bg-[#F9F1E5]/90 dark:bg-[#090606]/90 backdrop-blur-md transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div
-              style={{ backgroundColor: '#4B2492' }}
-              className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold shadow-md shadow-purple-900/20 group-hover:scale-105 transition-transform"
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <polygon points="3 11 22 2 13 21 11 13 3 11" />
-              </svg>
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Caravyn logo"
+              width={36}
+              height={36}
+              className="w-9 h-9 object-contain group-hover:scale-105 transition-transform"
+            />
             <div className="flex flex-col">
               <span className="font-extrabold text-base tracking-tight text-gray-900 dark:text-white leading-none">
                 Caravyn
@@ -337,12 +329,13 @@ export default function PrivacyPolicyPage() {
       <footer className="w-full border-t border-gray-200/80 dark:border-zinc-800/80 bg-[#F9F1E5] dark:bg-[#090606] py-10 px-4 sm:px-6 transition-colors text-center text-xs text-gray-500 dark:text-gray-400">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <div
-              style={{ backgroundColor: '#4B2492' }}
-              className="w-5 h-5 rounded-md flex items-center justify-center text-white text-[10px] font-bold"
-            >
-              C
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Caravyn logo"
+              width={22}
+              height={22}
+              className="w-[22px] h-[22px] object-contain"
+            />
             <span className="font-bold text-sm text-gray-900 dark:text-white">
               Caravyn
             </span>

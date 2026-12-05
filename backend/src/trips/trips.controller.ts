@@ -22,6 +22,21 @@ export class TripController {
         return this.tripsService.startTrip(body.userId, body.username, body.name, body.description)
     }
 
+    @Post('create')
+    async create(
+        @Body()
+        body: {
+            userId: string,
+            username: string,
+            name: string,
+            description: string,
+            created_at: string,
+            ended_at: string,
+        }
+    ){
+        return this.tripsService.createTrip(body.userId, body.username, body.name, body.description, body.created_at, body.ended_at)
+    }
+
     @Post('end')
     async end(
         @Body()

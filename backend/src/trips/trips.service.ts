@@ -41,6 +41,7 @@ export class TripService{
     }
 
     async addUserToTrip(userId: string, tripId: string, isThisUsersTrip: boolean){
+        console.log("hoit")
         const { data, error } = await this.supabase.client
             .from("trip_friend")
             .upsert({
@@ -54,12 +55,16 @@ export class TripService{
             throw error
         }
 
+        console.log(data)
+
         if(!isThisUsersTrip){
             await this.sendAddFriendToTripNotification(userId, tripId)
         }
 
         return true
     }
+
+
 
     async sendAddFriendToTripNotification(userId: string, tripId: string){
 
@@ -110,6 +115,38 @@ export class TripService{
 
             
         }
+    }
+
+    async createTrip(userId: string, username: string, name: string, description: string, startDate: string, endDate: string){
+
+        //create trip + notification
+        const { data, error } = await this.supabase.client
+            .from("trips")
+            .insert({
+                user_id: userId,
+                name: name,
+                description: description,
+                created_at: startDate,
+                ended_at: endDate
+            })
+            .select()
+            .single()
+
+        if(error){
+            throw error
+        }
+
+        //add user to trip
+
+        var response = await this.addUserToTrip(userId, data.id, true)
+        if(response){
+
+            return data
+        }
+        else{
+            return false
+        }
+        
     }
 
     async endTrip(tripId: string){

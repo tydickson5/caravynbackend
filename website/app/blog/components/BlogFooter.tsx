@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export function BlogFooter() {
@@ -7,12 +8,13 @@ export function BlogFooter() {
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
           <div className="flex items-center gap-2 mb-2">
-            <div
-              style={{ backgroundColor: '#4B2492' }}
-              className="w-6 h-6 rounded-lg flex items-center justify-center text-white text-xs font-bold"
-            >
-              C
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Caravyn logo"
+              width={24}
+              height={24}
+              className="w-6 h-6 object-contain"
+            />
             <span className="font-bold text-base text-gray-900 dark:text-white">
               Caravyn
             </span>

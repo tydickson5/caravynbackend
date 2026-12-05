@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { WaitlistForm } from './waitlist_form/form';
 
@@ -12,9 +13,18 @@ export default function Home() {
     <main className="min-h-screen w-full bg-[#F9F1E5] dark:bg-[#090606] py-12 sm:py-20 px-4 flex flex-col items-center justify-center relative transition-colors">
       {/* Top Navigation Pill */}
       <nav className="absolute top-6 flex items-center gap-3 px-4 py-2 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-gray-200/80 dark:border-zinc-800/80 shadow-sm text-xs font-semibold">
-        <span className="text-[#4B2492] dark:text-purple-400 font-extrabold tracking-tight">
-          Caravyn
-        </span>
+        <Link href="/" className="flex items-center gap-2">
+          <Image
+            src="/logo.png"
+            alt="Caravyn logo"
+            width={22}
+            height={22}
+            className="w-[22px] h-[22px] object-contain"
+          />
+          <span className="text-[#4B2492] dark:text-purple-400 font-extrabold tracking-tight">
+            Caravyn
+          </span>
+        </Link>
         <span className="text-gray-300 dark:text-zinc-700">•</span>
         <Link
           href="/contest"
@@ -24,7 +34,15 @@ export default function Home() {
         </Link>
       </nav>
 
-      <div className="text-center max-w-xl mb-8 sm:mb-10 mt-12 sm:mt-0">
+      <div className="text-center max-w-xl mb-8 sm:mb-10 mt-14 sm:mt-4">
+        <Image
+          src="/logo.png"
+          alt="Caravyn logo"
+          width={72}
+          height={72}
+          priority
+          className="w-[72px] h-[72px] mx-auto mb-5 object-contain"
+        />
         <span
           style={{ color: '#4B2492', backgroundColor: 'rgba(75, 36, 146, 0.1)' }}
           className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-4"
