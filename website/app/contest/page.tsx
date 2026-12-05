@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { CONTEST_CRITERIA } from './criteria';
 
 export const metadata: Metadata = {
@@ -19,14 +18,7 @@ export default function ContestPage() {
     <main className="min-h-screen w-full bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-[#ededed] py-16 sm:py-24 px-6 flex flex-col items-center justify-center transition-colors">
       <div className="w-full max-w-xl text-left">
         {/* Brand Tag */}
-        <div className="mb-6 flex items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt="Caravyn logo"
-            width={28}
-            height={28}
-            className="w-7 h-7 object-contain"
-          />
+        <div className="mb-6">
           <span className="text-xs font-bold uppercase tracking-wider text-[#4B2492] dark:text-purple-400">
             Caravyn Contest
           </span>
