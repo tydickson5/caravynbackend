@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service | Caravyn iOS App & Web',
   description:
     'Terms of Service and End User License Agreement (EULA) for the Caravyn mobile application on iOS and the Caravyn web platform.',
-};
+  path: '/terms',
+  keywords: ['Caravyn terms of service', 'Caravyn EULA', 'Caravyn iOS terms'],
+});
 
 export default function TermsOfServicePage() {
   const lastUpdated = 'October 20, 2026';

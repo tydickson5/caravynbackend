@@ -1,10 +1,18 @@
 import type { Metadata } from 'next';
 import { CONTEST_CRITERIA } from './criteria';
+import { buildPageMetadata } from '../lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Going somewhere cool this Winter? | Caravyn',
   description: '$100 to whoever makes the best trip on Caravyn.',
-};
+  path: '/contest',
+  keywords: [
+    'Caravyn contest',
+    'best trip contest',
+    'winter travel contest',
+    'travel photography contest',
+  ],
+});
 
 /**
  * =========================================================================

@@ -10,16 +10,42 @@ import {
   BlogCallout,
   BlogWaitlistCTA,
 } from '../components';
+import { buildBlogPostingJsonLd, buildPageMetadata } from '../../lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Building Caravyn for Android: Early Progress & What Comes Next - Caravyn Blog',
-  description:
-    'A quick look at the Caravyn idea, our early Android build, screenshots from development, and what is planned for the upcoming Android public beta.',
-};
+const postTitle = 'Building Caravyn for Android: Early Progress & What Comes Next - Caravyn Blog';
+const postDescription =
+  'A quick look at the Caravyn idea, our early Android build, screenshots from development, and what is planned for the upcoming Android public beta.';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: postTitle,
+  description: postDescription,
+  path: '/blog/android-development',
+  type: 'article',
+  publishedTime: '2026-12-08T00:00:00Z',
+  image: '/blog/android-development-cover.svg',
+  keywords: [
+    'Caravyn Android',
+    'Caravyn Android beta',
+    'travel app Android development',
+    'trip mapping app Android',
+  ],
+});
+
+const jsonLd = buildBlogPostingJsonLd({
+  headline: 'Building Caravyn for Android: Early Progress & What Comes Next',
+  description: postDescription,
+  slug: 'android-development',
+  datePublished: '2026-12-08',
+  image: '/blog/android-development-cover.svg',
+});
 
 export default function AndroidDevelopmentBlogPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-white transition-colors">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <BlogNav />
 
       <main className="flex-1">

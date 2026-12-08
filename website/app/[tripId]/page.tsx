@@ -1,8 +1,10 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import TripClientView from './tripClient';
 import type { Trip, Post } from '../types/trip';
 import { sampleTrip } from '../types/sampleTrip';
 import { getSupabaseConfig } from '../lib/supabaseConfig';
+import { buildPageMetadata } from '../lib/seo';
 
 interface PageProps {
   params: Promise<{ tripId: string }>;
@@ -112,18 +114,45 @@ async function fetchTripData(tripId: string): Promise<{ trip: Trip; isFallback: 
   return { trip: sampleTrip, isFallback: true };
 }
 
+const getTripData = cache(fetchTripData);
+
+function resolveTripMediaUrl(path?: string | null): string | undefined {
+  if (!path) return undefined;
+  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('/')) {
+    return path;
+  }
+  const { supabaseUrl, storageBucket } = getSupabaseConfig();
+  return `${supabaseUrl}/storage/v1/object/public/${storageBucket}/${path.replace(/^\/+/, '')}`;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { tripId } = await params;
-  return {
-    title: `Caravyn - Trip ${tripId.slice(0, 8)}`,
-    description: 'Explore this travel journey on Caravyn and join the Winter 2026 beta.',
-  };
+  const decodedTripId = decodeURIComponent(tripId);
+  const { trip, isFallback } = await getTripData(decodedTripId);
+
+  const firstMediaPost = trip.posts?.find((p) => Boolean(p.media_url));
+  const coverImage = resolveTripMediaUrl(firstMediaPost?.media_url);
+  const title = isFallback
+    ? `Caravyn - Trip ${decodedTripId.slice(0, 8)}`
+    : `${trip.name || 'Travel Journey'} | Caravyn`;
+  const description =
+    (!isFallback && trip.description?.trim()) ||
+    'Explore this travel journey on Caravyn and join the Winter 2026 beta.';
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/${encodeURIComponent(decodedTripId)}`,
+    image: coverImage,
+    noIndex: isFallback,
+    keywords: ['Caravyn trip', 'travel itinerary', trip.name || 'travel route'],
+  });
 }
 
 export default async function TripPage({ params }: PageProps) {
   const { tripId } = await params;
   const decodedTripId = decodeURIComponent(tripId);
-  const { trip, isFallback } = await fetchTripData(decodedTripId);
+  const { trip, isFallback } = await getTripData(decodedTripId);
 
   return (
     <TripClientView

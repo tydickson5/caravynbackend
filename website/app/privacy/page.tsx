@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '../lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | Caravyn App & Website',
   description:
     'Learn how Caravyn collects, uses, and protects your personal data, location coordinates, camera and photo media across the Caravyn mobile app (iOS & Android) and website.',
-};
+  path: '/privacy',
+  keywords: ['Caravyn privacy policy', 'Caravyn iOS privacy', 'Caravyn Android privacy'],
+});
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = 'October 20, 2026';

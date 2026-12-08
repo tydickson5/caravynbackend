@@ -2,18 +2,49 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BlogNav, BlogFooter } from './components';
 import { blogPosts } from './postsData';
+import { buildPageMetadata, SITE_URL } from '../lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Caravyn Blog - Travel Stories & Mapped Journeys',
-  description: 'Explore curated travel journeys, interactive route mini-maps, and insider guides from Caravyn travelers.',
-};
+  description:
+    'Explore curated travel journeys, interactive route mini-maps, and insider guides from Caravyn travelers.',
+  path: '/blog',
+  keywords: [
+    'Caravyn blog',
+    'travel stories',
+    'mapped journeys',
+    'interactive travel itineraries',
+    'travel guides',
+  ],
+});
 
 export default function BlogIndexPage() {
   const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[0];
   const regularPosts = blogPosts.filter((p) => p.slug !== featuredPost.slug);
 
+  const blogJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Caravyn Blog',
+    url: `${SITE_URL}/blog`,
+    description:
+      'Explore curated travel journeys, interactive route mini-maps, and insider guides from Caravyn travelers.',
+    blogPost: blogPosts
+      .filter((post) => post.slug !== 'template')
+      .map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        url: `${SITE_URL}/blog/${post.slug}`,
+      })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-white transition-colors">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       <BlogNav />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">

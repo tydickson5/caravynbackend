@@ -1,11 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WaitlistForm } from './waitlist_form/form';
+import { buildPageMetadata } from './lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Caravyn - Beta Application',
   description: 'Apply for early beta access to Caravyn. Winter 2026 travel cohort.',
-};
+  path: '/',
+  keywords: [
+    'Caravyn',
+    'Caravyn beta',
+    'travel app beta',
+    'Winter 2026 travel cohort',
+    'interactive travel journal',
+    'trip mapping app',
+  ],
+});
 
 export default function Home() {
   return (

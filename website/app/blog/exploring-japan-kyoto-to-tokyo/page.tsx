@@ -12,15 +12,44 @@ import {
   BlogCallout,
   BlogWaitlistCTA,
 } from '../components';
+import { buildBlogPostingJsonLd, buildPageMetadata } from '../../lib/seo';
 
-export const metadata: Metadata = {
+const japanCoverImage =
+  'https://coeythfyfwzrwzuqowfe.supabase.co/storage/v1/object/public/post-media/d971cec8-661c-47da-9a2d-090947e09af3/8B166176-0E9B-4027-824A-3B66B13D6D71/EC7CE90E-5513-4EB5-86ED-5C2FE649C463.jpg';
+const japanDescription =
+  'Explore ancient cedar forests in Arashiyama, forge chef knives with local masters, and navigate the world’s most seamless transit network.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'From Kyoto Temples to Tokyo Neon: A 10-Day Journey Across Honshu - Caravyn Blog',
-  description: 'Explore ancient cedar forests in Arashiyama, forge chef knives with local masters, and navigate the world’s most seamless transit network.',
-};
+  description: japanDescription,
+  path: '/blog/exploring-japan-kyoto-to-tokyo',
+  type: 'article',
+  publishedTime: '2026-09-12T00:00:00Z',
+  image: japanCoverImage,
+  keywords: [
+    'Kyoto to Tokyo itinerary',
+    'Japan travel guide',
+    'Honshu trip report',
+    'Caravyn travel blog',
+    'Mount Fuji trail',
+  ],
+});
+
+const jsonLd = buildBlogPostingJsonLd({
+  headline: 'From Kyoto Temples to Tokyo Neon: A 10-Day Journey Across Honshu',
+  description: japanDescription,
+  slug: 'exploring-japan-kyoto-to-tokyo',
+  datePublished: '2026-09-12',
+  image: japanCoverImage,
+});
 
 export default function JapanTripBlogPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-white transition-colors">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <BlogNav />
 
       <main className="flex-1">

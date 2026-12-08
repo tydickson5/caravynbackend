@@ -29,6 +29,10 @@ import {
 export const metadata: Metadata = {
   title: 'Blog Post Starter Template & Component Guide - Caravyn',
   description: 'A complete reference and copy-paste boilerplate demonstrating all Caravyn blog blocks.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function BlogTemplatePage() {
