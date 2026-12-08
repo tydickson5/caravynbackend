@@ -13,7 +13,12 @@ mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
 
 export function getMediaUrl(path?: string | null): string | null {
   if (!path) return null;
-  if (path.startsWith('http://') || path.startsWith('https://')) {
+  if (
+    path.startsWith('http://') ||
+    path.startsWith('https://') ||
+    path.startsWith('/') ||
+    path.startsWith('data:')
+  ) {
     return path;
   }
   const { supabaseUrl, storageBucket } = getSupabaseConfig();

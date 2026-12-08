@@ -16,6 +16,20 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: 'android-development',
+    title: 'Building Caravyn for Android: Early Progress & What Comes Next',
+    excerpt: 'A look at the vision behind Caravyn, our simple early Android build, development screenshots, and the roadmap toward public beta testing and release.',
+    category: 'Engineering & Updates',
+    date: 'Dec 8, 2026',
+    readTime: '4 min read',
+    coverImage: '/blog/android-development-cover.svg',
+    author: {
+      name: 'Caravyn Team',
+      role: 'Mobile Development',
+    },
+    featured: false,
+  },
+  {
     slug: 'exploring-japan-kyoto-to-tokyo',
     title: 'From Kyoto Temples to Tokyo Neon: A 10-Day Journey Across Honshu',
     excerpt: 'Explore ancient cedar forests in Arashiyama, forge chef knives with local masters, and navigate the world’s most seamless transit network.',

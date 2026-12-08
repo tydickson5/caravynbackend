@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { getMediaUrl } from '../../map/map';
 
 interface BlogImageProps {
@@ -21,7 +21,14 @@ export function BlogImage({
   className = '',
 }: BlogImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const resolvedSrc = getMediaUrl(src) || src;
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setIsLoaded(true);
+    }
+  }, [resolvedSrc]);
 
   const layoutClasses = {
     standard: 'my-8 max-w-3xl mx-auto',
@@ -43,9 +50,11 @@ export function BlogImage({
         className={`relative overflow-hidden rounded-2xl shadow-md border border-gray-200/80 dark:border-zinc-800/80 bg-gray-100 dark:bg-zinc-900 ${aspectClasses}`}
       >
         <img
+          ref={imgRef}
           src={resolvedSrc}
           alt={alt}
           onLoad={() => setIsLoaded(true)}
+          onError={() => setIsLoaded(true)}
           className={`w-full h-full object-cover transition-opacity duration-300 ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}

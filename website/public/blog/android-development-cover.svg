@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F9F1E5"/>
+  <circle cx="180" cy="140" r="220" fill="#4B2492" fill-opacity="0.06"/>
+  <circle cx="1040" cy="540" r="260" fill="#4B2492" fill-opacity="0.08"/>
+
+  <!-- Subtle route line -->
+  <path d="M120 490 C 310 470, 340 240, 520 260 C 700 280, 740 460, 960 390 C 1050 360, 1100 290, 1140 240"
+        stroke="#4B2492" stroke-opacity="0.28" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+  <!-- Route waypoint dots -->
+  <circle cx="290" cy="390" r="10" fill="#4B2492" fill-opacity="0.45"/>
+  <circle cx="940" cy="395" r="10" fill="#4B2492" fill-opacity="0.45"/>
+
+  <!-- Phone frame -->
+  <rect x="470" y="95" width="260" height="485" rx="36" fill="#FFFFFF" stroke="#4B2492" stroke-width="6"/>
+  <rect x="490" y="122" width="220" height="430" rx="22" fill="#F9F1E5"/>
+  <!-- Top speaker / camera -->
+  <rect x="565" y="108" width="70" height="6" rx="3" fill="#4B2492" fill-opacity="0.35"/>
+
+  <!-- Map path inside phone -->
+  <path d="M515 410 C 555 370, 570 300, 610 305 C 645 310, 650 240, 685 215"
+        stroke="#4B2492" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <circle cx="515" cy="410" r="8" fill="#4B2492"/>
+  <circle cx="685" cy="215" r="8" fill="#4B2492"/>
+
+  <!-- Center pin inside phone -->
+  <path d="M600 220 C 578 220, 560 238, 560 260 C 560 289, 600 326, 600 326 C 600 326, 640 289, 640 260 C 640 238, 622 220, 600 220 Z"
+        fill="#4B2492"/>
+  <circle cx="600" cy="259" r="14" fill="#F9F1E5"/>
+
+  <!-- Bottom UI card inside phone -->
+  <rect x="506" y="445" width="188" height="86" rx="14" fill="#FFFFFF" stroke="#4B2492" stroke-opacity="0.2" stroke-width="2"/>
+  <rect x="522" y="463" width="95" height="10" rx="5" fill="#4B2492"/>
+  <rect x="522" y="483" width="146" height="8" rx="4" fill="#4B2492" fill-opacity="0.25"/>
+  <rect x="522" y="499" width="118" height="8" rx="4" fill="#4B2492" fill-opacity="0.2"/>
+
+  <!-- Android badge pill -->
+  <rect x="520" y="142" width="160" height="32" rx="16" fill="#4B2492" fill-opacity="0.12"/>
+  <text x="600" y="163" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#4B2492">
+    ANDROID EARLY BUILD
+  </text>
+</svg>
