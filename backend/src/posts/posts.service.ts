@@ -125,6 +125,11 @@ export class PostService{
             .eq('id', userId)
             .single()
 
+        if (profileError) {
+            console.error('profiles lookup failed', { userId }, profileError)
+            throw profileError
+        }    
+
         if (profileError || !profile) {
             throw profileError ?? new Error('Profile not found')
         }
