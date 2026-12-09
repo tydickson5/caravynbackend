@@ -118,53 +118,51 @@ export class PostService{
         }
     }
 
-    async sendNotificaitonToUsers(userId: string, latitude, longitude, postId: string, state: string){
-
-        const {data: m, error: e} = await this.supabase.client.from('profiles')
+    async sendNotificaitonToUsers(userId: string, latitude, longitude, postId: string, state: string) {
+        const { data: profile, error: profileError } = await this.supabase.client
+            .from('profiles')
             .select('*')
             .eq('id', userId)
             .single()
 
-        const {data: friends, error: friendsError} = await this.supabase.client.from("friends").select().eq("user_id", userId)
+        if (profileError || !profile) {
+            throw profileError ?? new Error('Profile not found')
+        }
 
-        if(friendsError){
+        const { data: friends, error: friendsError } = await this.supabase.client
+            .from('friends')
+            .select()
+            .eq('user_id', userId)
+
+        if (friendsError) {
             throw friendsError
         }
 
-        for(let friend of friends){
+        const title = profile.username + " posted"
+        const text = "@ " + longitude + ", " + latitude
 
-            var title = m.username + " posted"
-            var text = "@ " + longitude + ", " + latitude
+        for (const friend of friends) {
+            const { data: settings, error: settingsError } = await this.supabase.client
+                .from('user_notification_settings')
+                .select('trips')
+                .eq('user_id', friend.friend_id)
+                .maybeSingle()   // doesn't throw if no row
 
-            await this.notificationService.createNotification(friend.user_id,title, text, postId, "post")
-
-            //idk what this does
-
-            const {data, error} = await this.supabase.client.from("user_notification_settings").select("trips").eq("user_id", friend.friend_id).single()
-
-            if(error){
-                throw error
+            if (settingsError) {
+                console.error('settings lookup failed', settingsError)
+                continue
             }
 
-            const trips = data.trips
-            if(trips){
-                var title = m.username + " posted"
-                var text = "@ " + longitude + ", " + latitude
+            // default to notifying if no settings row exists
+            if (settings && !settings.trips) continue
 
-                //await this.notificationService.createNotification(friend.user_id,title, text, postId, "post")
-            }
-
-            
-        }
-
-        if(state == "public"){
-
-            
-
-        } else {
-            //friend
-
-
+            await this.notificationService.createNotification(
+                friend.friend_id,   // recipient is the friend, not the poster
+                title,
+                text,
+                postId,
+                "post"
+            )
         }
     }
 
