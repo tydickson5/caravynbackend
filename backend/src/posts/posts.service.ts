@@ -54,7 +54,7 @@ export class PostService{
         
 
 
-        await this.sendNotificaitonToUsers(groupId, userId,latitude,longitude, postId)
+        await this.sendNotificaitonToUsers(userId,latitude,longitude, postId, "post")
         console.log("post notified")
 
         return data
