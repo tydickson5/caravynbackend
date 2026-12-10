@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "NUC37C5ZL9.com.caravyn"
+        ],
+        "components": [
+          {
+            "/": "/friend/*"
+            
+          },
+          { "/": "/trip/*" }
+        ]
+      }
+    ]
+  }
+}
