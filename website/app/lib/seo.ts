@@ -4,6 +4,12 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://caravyn.com'
 ).replace(/\/+$/, '');
 
+// Update with your exact App Store listing URL (or set NEXT_PUBLIC_APP_STORE_URL in .env)
+export const APP_STORE_URL =
+  'https://apps.apple.com/us/app/caravyn/id6780315992';
+
+export const ANDROID_BETA_EMAIL = 'tydickson255@gmail.com';
+
 export const DEFAULT_OG_IMAGE = '/icon.png';
 
 export const SITE_NAME = 'Caravyn';

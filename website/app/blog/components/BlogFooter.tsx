@@ -32,7 +32,7 @@ export function BlogFooter() {
           <Link href="/preview" className="hover:text-[#4B2492] dark:hover:text-purple-300 transition-colors">
             Preview Route
           </Link>
-          <Link href="/#waitlist" className="hover:text-[#4B2492] dark:hover:text-purple-300 transition-colors">
+          <Link href="/waitlist" className="hover:text-[#4B2492] dark:hover:text-purple-300 transition-colors">
             Beta Waitlist
           </Link>
           <Link href="/privacy" className="hover:text-[#4B2492] dark:hover:text-purple-300 transition-colors">

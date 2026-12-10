@@ -134,7 +134,7 @@ export default function TripClientView({
             style={{ color: '#4B2492', backgroundColor: 'rgba(75, 36, 146, 0.1)' }}
             className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-4"
           >
-            ❄️ Winter 2026 Cohort • Early Beta Access
+            🌸 Spring Trips Cohort • Early Beta Access
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
             Share travel ideas with experiences of your own

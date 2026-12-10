@@ -10,7 +10,7 @@ interface BlogWaitlistCTAProps {
 
 export function BlogWaitlistCTA({
   title = 'Ready to share your journeys on Caravyn?',
-  description = 'Join our Winter 2026 early beta cohort. Document your routes, pin your favorite spots, and inspire travelers around the world.',
+  description = 'Join our Spring Trips early beta cohort. Document your routes, pin your favorite spots, and inspire travelers around the world.',
   className = '',
 }: BlogWaitlistCTAProps) {
   const [email, setEmail] = useState('');
@@ -61,10 +61,10 @@ export function BlogWaitlistCTA({
     <aside
       className={`my-12 p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-[#4B2492]/10 via-purple-50/40 to-white dark:from-[#4B2492]/25 dark:via-zinc-900/60 dark:to-zinc-900 border border-[#4B2492]/25 shadow-xl text-center relative overflow-hidden ${className}`}
     >
-      {/* Winter 2026 Pill */}
+      {/* Spring Trips Pill */}
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#4B2492]/15 text-[#4B2492] dark:text-purple-300 border border-[#4B2492]/20 mb-4">
-        <span>❄️</span>
-        <span>Winter 2026 Beta Cohort</span>
+        <span>🌸</span>
+        <span>Spring Trips Beta Cohort</span>
       </div>
 
       <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3">
@@ -79,7 +79,7 @@ export function BlogWaitlistCTA({
         <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-xl max-w-md mx-auto">
           <div className="flex items-center justify-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-sm mb-1">
             <span>✓</span>
-            <span>You're on the early access list!</span>
+            <span>You&rsquo;re on the early access list!</span>
           </div>
           <p className="text-xs text-gray-600 dark:text-gray-400">
             We will reach out to <strong>{email}</strong> when spots open up.

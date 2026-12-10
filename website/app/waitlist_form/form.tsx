@@ -56,10 +56,10 @@ export function WaitlistForm() {
     <div className="w-full max-w-lg mx-auto p-7 sm:p-9 bg-white dark:bg-[#18181b] rounded-2xl shadow-xl border border-gray-100 dark:border-zinc-800 text-left transition-all">
       {/* Header */}
       <div className="text-center mb-6">
-        {/* Winter 2026 Badge */}
+        {/* Spring Trips Badge */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#4B2492]/10 text-[#4B2492] dark:bg-[#4B2492]/25 dark:text-purple-300 border border-[#4B2492]/20 mb-3">
-          <span>❄️</span>
-          <span>Looking for Winter 2026 Trips</span>
+          <span>🌸</span>
+          <span>Looking for Spring Trips</span>
         </div>
 
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -79,7 +79,7 @@ export function WaitlistForm() {
             Application Received!
           </h3>
           <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
-            Thank you for applying to beta test. We are prioritizing creators with upcoming trips for <strong>Winter 2026</strong>.
+            Thank you for applying to beta test. We are prioritizing creators with upcoming <strong>Spring trips</strong>.
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
             We will reach out to <strong className="text-gray-800 dark:text-gray-200">{email}</strong> with early access details soon.
@@ -89,9 +89,9 @@ export function WaitlistForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Priority Notice Banner */}
           <div className="p-3.5 rounded-xl bg-purple-50/70 dark:bg-[#4B2492]/15 border border-[#4B2492]/20 flex items-start gap-2.5">
-            <span className="text-base leading-none mt-0.5">❄️</span>
+            <span className="text-base leading-none mt-0.5">🌸</span>
             <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-              <strong className="text-[#4B2492] dark:text-purple-300">Winter 2026 Priority:</strong> We are especially seeking testers traveling in late 2025 / Winter 2026 to road-test our map features live.
+              <strong className="text-[#4B2492] dark:text-purple-300">Spring Trips Priority:</strong> We are especially seeking testers heading out on Spring trips to road-test our map features live.
             </p>
           </div>
 
@@ -124,7 +124,7 @@ export function WaitlistForm() {
                 Next Trip
               </label>
               <span className="text-[11px] text-[#4B2492] dark:text-purple-400 font-medium">
-                Winter 2026 trips prioritized
+                Spring trips prioritized
               </span>
             </div>
             <input
@@ -132,7 +132,7 @@ export function WaitlistForm() {
               type="text"
               value={nextTrip}
               onChange={(e) => setNextTrip(e.target.value)}
-              placeholder="e.g. Hokkaido ski trip in Jan 2026, Iceland, Alps..."
+              placeholder="e.g. Kyoto cherry blossoms, Utah road trip, Amalfi Coast..."
               className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4B2492] focus:border-transparent transition text-sm"
             />
           </div>

@@ -182,14 +182,14 @@ export default function BlogIndexPage() {
             Want to contribute a travel story?
           </h3>
           <p className="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6">
-            We are looking for beta testers traveling in late 2025 and Winter 2026 to road-test Caravyn and share real routes.
+            We are looking for beta testers planning Spring trips to road-test Caravyn and share real routes.
           </p>
           <Link
-            href="/#waitlist"
+            href="/waitlist"
             style={{ backgroundColor: '#4B2492' }}
             className="inline-block px-6 py-3 text-sm font-semibold text-white rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all"
           >
-            Apply for Winter 2026 Beta
+            Apply for Spring Trips Beta
           </Link>
         </div>
       </main>

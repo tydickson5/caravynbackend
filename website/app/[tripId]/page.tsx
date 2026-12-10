@@ -137,7 +137,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : `${trip.name || 'Travel Journey'} | Caravyn`;
   const description =
     (!isFallback && trip.description?.trim()) ||
-    'Explore this travel journey on Caravyn and join the Winter 2026 beta.';
+    'Explore this travel journey on Caravyn and join the Spring Trips beta.';
 
   return buildPageMetadata({
     title,

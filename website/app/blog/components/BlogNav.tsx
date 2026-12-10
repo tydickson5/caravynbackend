@@ -56,7 +56,7 @@ export function BlogNav() {
             Demo Map
           </Link>
           <Link
-            href="/#waitlist"
+            href="/waitlist"
             style={{ backgroundColor: '#4B2492' }}
             className="ml-1 sm:ml-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white rounded-xl shadow-md hover:opacity-95 active:scale-95 transition-all cursor-pointer"
           >
