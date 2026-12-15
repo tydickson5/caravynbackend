@@ -250,5 +250,22 @@ export class TripService{
         return data
     }
 
+    async joinTrip(userId: string, tripId: string){
+        const { data, error } = await this.supabase.client
+            .from("trip_friend")
+            .upsert({
+                user_id: userId,
+                trip_id: tripId
+            })
+            .select()
+            .single()
+
+        if(error){
+            throw error
+        }
+
+        return true
+    }
+
     
 }

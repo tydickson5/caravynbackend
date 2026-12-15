@@ -92,4 +92,15 @@ export class TripController {
     ){
         return this.tripsService.removeUserFromTrip(body.tripId, body.userId)
     }
+
+    @Post('joinTrip')
+    async joinTrip(
+        @Body()
+        body: {
+            tripId: string,
+            userId: string
+        }
+    ){
+        return this.tripsService.joinTrip(body.userId, body.tripId)
+    }
 }
