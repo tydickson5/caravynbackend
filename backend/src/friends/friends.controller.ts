@@ -15,10 +15,10 @@ export class FriendController {
         body: {
             userId: string,
             friendId: string,
-            friendUsername: string,
+            username: string,
         }
     ){
-        return this.friendService.sendFriendRequest(body.userId,body.friendId,body.friendUsername)
+        return this.friendService.sendFriendRequest(body.userId,body.friendId,body.username)
     }
 
     @Post("deleteRequest")

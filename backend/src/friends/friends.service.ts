@@ -10,14 +10,14 @@ export class FriendsService{
         private readonly notificationService: NotificationService
     ){}
 
-    async sendFriendRequest(userId: string, friendUserId: string, friendUserName){
+    async sendFriendRequest(userId: string, friendUserId: string, username){
         //create request
         const { data: requestData, error: requestError } = await this.supabase.client
             .from("friend_request")
             .upsert({
                 user_id: userId,
                 friend_id: friendUserId,
-                friend_username: friendUserName
+                friend_username: username
             })
             .select().single()
 
@@ -30,7 +30,7 @@ export class FriendsService{
             await this.sendFriendRequestNotification(
                 requestData.id,
                 friendUserId,
-                friendUserName
+                username
             );
         } catch (error) {
             console.error("Friend request notification failed:", error);
@@ -42,7 +42,7 @@ export class FriendsService{
 
     }
 
-    async sendFriendRequestNotification(friendRequestId: string, friendUserId: string, friendUsername: string){
+    async sendFriendRequestNotification(friendRequestId: string, friendUserId: string, username: string){
 
         const {data, error} = await this.supabase.client.from("user_notification_settings").select("friend_requests").eq("user_id", friendUserId).single()
 
@@ -53,7 +53,7 @@ export class FriendsService{
         console.log(data)
 
         if(data?.friend_requests){
-            var title = friendUsername + " sent you a friend request"
+            var title = username + " sent you a friend request"
             var body = "Click to accept"
 
             this.notificationService.createNotification(friendUserId, title, body, friendRequestId, "friend request")
