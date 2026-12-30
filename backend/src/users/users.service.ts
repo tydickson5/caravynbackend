@@ -24,7 +24,7 @@ export class UserService{
         return data
     }
 
-    async onboardUser(userId: string, email: string){
+    async onboardUser(userId: string, email: string, username?: string){
         //check for existing user
         const {data: existingProfile} = await this.supabase.client
             .from('profiles')
@@ -36,12 +36,16 @@ export class UserService{
             return existingProfile
         }
 
+        if(!username){
+            username = email.split('@')[0]
+        }
+
         //create new user
         const {data, error} = await this.supabase.client
             .from('profiles')
             .insert({
                 id: userId,
-                username: email.split('@')[0]
+                username: username
             })
             .select()
             .single()

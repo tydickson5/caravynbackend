@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import { getMediaUrl } from '../../map/map';
+import { getMediaUrl, getMiniPostMediaUrl } from '../../lib/mediaUrl';
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
 
@@ -34,6 +34,8 @@ export function MiniMapPost({
   const mapRef = useRef<mapboxgl.Map | null>(null);
 
   const resolvedImgSrc = getMediaUrl(imgSrc);
+  const annotationImgSrc = getMiniPostMediaUrl(imgSrc);
+  const primaryMarkerImg = annotationImgSrc || resolvedImgSrc;
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -69,13 +71,20 @@ export function MiniMapPost({
     card.style.backgroundColor = '#4B2492';
     card.style.transition = 'transform 0.15s ease';
 
-    if (resolvedImgSrc) {
-      card.style.backgroundImage = `url("${resolvedImgSrc}")`;
+    if (primaryMarkerImg) {
+      card.style.backgroundImage = `url("${primaryMarkerImg}")`;
       card.style.backgroundSize = 'cover';
       card.style.backgroundPosition = 'center';
 
       const testImg = new Image();
+      let triedFallback = false;
       testImg.onerror = () => {
+        if (!triedFallback && resolvedImgSrc && resolvedImgSrc !== primaryMarkerImg) {
+          triedFallback = true;
+          card.style.backgroundImage = `url("${resolvedImgSrc}")`;
+          testImg.src = resolvedImgSrc;
+          return;
+        }
         card.style.backgroundImage = 'none';
         card.style.backgroundColor = '#4B2492';
         card.style.display = 'flex';
@@ -88,7 +97,7 @@ export function MiniMapPost({
           </svg>
         `;
       };
-      testImg.src = resolvedImgSrc;
+      testImg.src = primaryMarkerImg;
     } else {
       card.style.display = 'flex';
       card.style.alignItems = 'center';
@@ -125,7 +134,7 @@ export function MiniMapPost({
       .addTo(map);
 
     return () => map.remove();
-  }, [latitude, longitude, title, subtitle, resolvedImgSrc, zoom]);
+  }, [latitude, longitude, title, subtitle, resolvedImgSrc, primaryMarkerImg, zoom]);
 
   return (
     <div className={`my-8 max-w-3xl mx-auto ${className}`}>

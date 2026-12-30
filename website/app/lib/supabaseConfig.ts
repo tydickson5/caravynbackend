@@ -71,6 +71,8 @@ export function getSupabaseConfig() {
     : (prodServiceKey || devServiceKey);
   const storageBucket =
     process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || 'post-media';
+  const miniStorageBucket =
+    process.env.NEXT_PUBLIC_SUPABASE_MINI_STORAGE_BUCKET || 'mini-post-media';
 
   return {
     activeEnv,
@@ -79,5 +81,6 @@ export function getSupabaseConfig() {
     apiKey,
     serviceRoleKey,
     storageBucket,
+    miniStorageBucket,
   };
 }

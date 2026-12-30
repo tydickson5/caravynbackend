@@ -4,6 +4,8 @@ import TripClientView from './tripClient';
 import type { Trip, Post } from '../types/trip';
 import { sampleTrip } from '../types/sampleTrip';
 import { getSupabaseConfig } from '../lib/supabaseConfig';
+import { getMediaUrl, getMiniPostMediaUrl } from '../lib/mediaUrl';
+import { signStorageObjectUrl } from '../lib/storageSign';
 import { buildPageMetadata } from '../lib/seo';
 
 interface PageProps {
@@ -92,6 +94,26 @@ async function fetchTripData(tripId: string): Promise<{ trip: Trip; isFallback: 
             (p) => !(Number(p.latitude) === 0 && Number(p.longitude) === 0)
           );
 
+          const { storageBucket, miniStorageBucket } = getSupabaseConfig();
+          const signedPosts: Post[] = await Promise.all(
+            validPosts.map(async (p) => {
+              const rawPath =
+                p.media_url || (p.media_type && p.media_type.includes('/') ? p.media_type : null);
+              if (!rawPath) return p;
+
+              const [signedPostMedia, signedMiniMedia] = await Promise.all([
+                signStorageObjectUrl(rawPath, storageBucket),
+                signStorageObjectUrl(rawPath, miniStorageBucket),
+              ]);
+
+              return {
+                ...p,
+                media_url: signedPostMedia || p.media_url,
+                annotation_media_url: signedMiniMedia || getMiniPostMediaUrl(rawPath),
+              };
+            })
+          );
+
           return {
             trip: {
               id: trip.id,
@@ -100,7 +122,7 @@ async function fetchTripData(tripId: string): Promise<{ trip: Trip; isFallback: 
               description: trip.description || '',
               created_at: trip.created_at,
               ended_at: trip.ended_at ?? null,
-              posts: validPosts,
+              posts: signedPosts,
             },
             isFallback: false,
           };
@@ -117,12 +139,7 @@ async function fetchTripData(tripId: string): Promise<{ trip: Trip; isFallback: 
 const getTripData = cache(fetchTripData);
 
 function resolveTripMediaUrl(path?: string | null): string | undefined {
-  if (!path) return undefined;
-  if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('/')) {
-    return path;
-  }
-  const { supabaseUrl, storageBucket } = getSupabaseConfig();
-  return `${supabaseUrl}/storage/v1/object/public/${storageBucket}/${path.replace(/^\/+/, '')}`;
+  return getMediaUrl(path) ?? undefined;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

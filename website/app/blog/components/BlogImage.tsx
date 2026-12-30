@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { getMediaUrl } from '../../map/map';
+import { getMediaUrl } from '../../lib/mediaUrl';
 
 interface BlogImageProps {
   src: string;

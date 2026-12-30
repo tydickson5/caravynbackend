@@ -5,7 +5,7 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import type { Trip, Post } from '../../types/trip';
 import { sampleTrip } from '../../types/sampleTrip';
-import { getMediaUrl } from '../../map/map';
+import { getMediaUrl, getMiniPostMediaUrl } from '../../lib/mediaUrl';
 import { getSupabaseConfig } from '../../lib/supabaseConfig';
 import Link from 'next/link';
 
@@ -188,7 +188,9 @@ export function MiniMapTrip({
     posts.forEach((post, index) => {
       const lng = Number(post.longitude);
       const lat = Number(post.latitude);
-      const imgSrc = getMediaUrl(post.media_url);
+      const popupImgSrc = getMediaUrl(post.media_url);
+      const annotationImgSrc = post.annotation_media_url || getMiniPostMediaUrl(post.media_url);
+      const primaryMarkerImg = annotationImgSrc || popupImgSrc;
 
       const el = document.createElement('div');
       el.style.width = '34px';
@@ -206,13 +208,20 @@ export function MiniMapTrip({
       card.style.backgroundColor = '#4B2492';
       card.style.transition = 'transform 0.15s ease';
 
-      if (imgSrc) {
-        card.style.backgroundImage = `url("${imgSrc}")`;
+      if (primaryMarkerImg) {
+        card.style.backgroundImage = `url("${primaryMarkerImg}")`;
         card.style.backgroundSize = 'cover';
         card.style.backgroundPosition = 'center';
 
         const testImg = new Image();
+        let triedFallback = false;
         testImg.onerror = () => {
+          if (!triedFallback && popupImgSrc && popupImgSrc !== primaryMarkerImg) {
+            triedFallback = true;
+            card.style.backgroundImage = `url("${popupImgSrc}")`;
+            testImg.src = popupImgSrc;
+            return;
+          }
           card.style.backgroundImage = 'none';
           card.style.backgroundColor = '#4B2492';
           card.style.display = 'flex';
@@ -225,7 +234,7 @@ export function MiniMapTrip({
             </svg>
           `;
         };
-        testImg.src = imgSrc;
+        testImg.src = primaryMarkerImg;
       } else {
         card.style.display = 'flex';
         card.style.alignItems = 'center';
@@ -251,7 +260,7 @@ export function MiniMapTrip({
 
       const popupHtml = `
         <div style="max-width:180px">
-          ${imgSrc ? `<img src="${imgSrc}" alt="${post.caption || 'Stop'}" style="width:100%;border-radius:6px;margin-bottom:6px;display:block" onerror="this.style.display='none'" />` : ''}
+          ${popupImgSrc ? `<img src="${popupImgSrc}" alt="${post.caption || 'Stop'}" style="width:100%;border-radius:6px;margin-bottom:6px;display:block" onerror="this.style.display='none'" />` : ''}
           ${post.caption ? `<div style="font-size:12px;font-weight:700;color:#111;margin-bottom:2px">${post.caption}</div>` : ''}
           <div style="font-size:11px;color:#666">${new Date(post.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
         </div>

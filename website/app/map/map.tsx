@@ -7,24 +7,11 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import type { Trip } from '../types/trip';
 
 import { sampleTrip } from '../types/sampleTrip';
-import { getSupabaseConfig } from '../lib/supabaseConfig';
+import { getMediaUrl, getMiniPostMediaUrl } from '../lib/mediaUrl';
+
+export { getMediaUrl, getMiniPostMediaUrl };
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
-
-export function getMediaUrl(path?: string | null): string | null {
-  if (!path) return null;
-  if (
-    path.startsWith('http://') ||
-    path.startsWith('https://') ||
-    path.startsWith('/') ||
-    path.startsWith('data:')
-  ) {
-    return path;
-  }
-  const { supabaseUrl, storageBucket } = getSupabaseConfig();
-  const cleanPath = path.replace(/^\/+/, '');
-  return `${supabaseUrl}/storage/v1/object/public/${storageBucket}/${cleanPath}`;
-}
 
 export default function Map({
   trip = sampleTrip,
@@ -128,7 +115,9 @@ export default function Map({
 
       const rawPath =
         post.media_url || (post.media_type && post.media_type.includes('/') ? post.media_type : null);
-      const imgSrc = getMediaUrl(rawPath);
+      const popupImgSrc = getMediaUrl(rawPath);
+      const annotationImgSrc = post.annotation_media_url || getMiniPostMediaUrl(rawPath);
+      const primaryMarkerImg = annotationImgSrc || popupImgSrc;
 
       // Outer wrapper: Mapbox GL positions this with translate(x, y) translate(-50%, -50%)
       const el = document.createElement('div');
@@ -145,16 +134,23 @@ export default function Map({
       card.style.borderRadius = '9px';
       card.style.border = '3px solid white';
       card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.35)';
-      card.style.backgroundColor = imgSrc ? '#e2e8f0' : '#4B2492';
+      card.style.backgroundColor = primaryMarkerImg ? '#e2e8f0' : '#4B2492';
       card.style.transition = 'transform 0.15s ease, box-shadow 0.15s ease';
 
-      if (imgSrc) {
-        card.style.backgroundImage = `url("${imgSrc}")`;
+      if (primaryMarkerImg) {
+        card.style.backgroundImage = `url("${primaryMarkerImg}")`;
         card.style.backgroundSize = 'cover';
         card.style.backgroundPosition = 'center';
 
         const testImg = new Image();
+        let triedFallback = false;
         testImg.onerror = () => {
+          if (!triedFallback && popupImgSrc && popupImgSrc !== primaryMarkerImg) {
+            triedFallback = true;
+            card.style.backgroundImage = `url("${popupImgSrc}")`;
+            testImg.src = popupImgSrc;
+            return;
+          }
           card.style.backgroundImage = 'none';
           card.style.backgroundColor = '#4B2492';
           card.style.display = 'flex';
@@ -167,7 +163,7 @@ export default function Map({
             </svg>
           `;
         };
-        testImg.src = imgSrc;
+        testImg.src = primaryMarkerImg;
       } else {
         card.style.display = 'flex';
         card.style.alignItems = 'center';
@@ -196,7 +192,7 @@ export default function Map({
 
       const popupHtml = `
         <div style="max-width:200px">
-          ${imgSrc ? `<img src="${imgSrc}" alt="${post.caption || 'Post image'}" style="width:100%;border-radius:8px;margin-bottom:6px;display:block" onerror="this.style.display='none'" />` : ''}
+          ${popupImgSrc ? `<img src="${popupImgSrc}" alt="${post.caption || 'Post image'}" style="width:100%;border-radius:8px;margin-bottom:6px;display:block" onerror="this.style.display='none'" />` : ''}
           ${post.caption ? `<div style="font-size:13px;font-weight:600;color:#111;margin-bottom:4px">${post.caption}</div>` : ''}
           <div style="font-size:12px;color:#666;margin-bottom:8px">
             ${new Date(post.created_at).toLocaleDateString(undefined, {

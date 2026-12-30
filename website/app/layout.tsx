@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import {
   DEFAULT_OG_IMAGE,
@@ -6,6 +7,28 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "./lib/seo";
+
+const firaMono = localFont({
+  src: [
+    {
+      path: "./fonts/FiraMono-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/FiraMono-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/FiraMono-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-fira-mono",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -96,8 +119,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-[#ededed] min-h-screen antialiased">
+    <html lang="en" className={firaMono.variable}>
+      <body className={`${firaMono.className} bg-[#F9F1E5] dark:bg-[#090606] text-gray-900 dark:text-[#ededed] min-h-screen antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

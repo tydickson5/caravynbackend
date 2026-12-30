@@ -1,4 +1,4 @@
-import { Controller, UseGuards, Get, Req, Body, Post } from "@nestjs/common";
+import { Controller, UseGuards, Get, Req, Body, Post, Query } from "@nestjs/common";
 import { JwtAuthGuard } from "src/auth/jwt-auth.gaurd";
 import { UserService } from "./users.service";
 import { request } from "node:http";
@@ -16,8 +16,8 @@ export class UserController {
 
     @UseGuards(JwtAuthGuard)
     @Get('onboard')
-    async PostOnboard(@Req() request){
-        return this.usersService.onboardUser(request.user.id, request.user.email)
+    async PostOnboard(@Req() request, @Query('username') username?: string){
+        return this.usersService.onboardUser(request.user.id, request.user.email, username)
     }
 
     @Post('waitlist')

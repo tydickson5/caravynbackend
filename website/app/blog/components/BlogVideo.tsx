@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { getMediaUrl } from '../../map/map';
+import { getMediaUrl } from '../../lib/mediaUrl';
 
 interface BlogVideoProps {
   src: string;

@@ -5,6 +5,7 @@ export type Post = {
   group_id: string;
   caption: string;
   media_url: string | null;
+  annotation_media_url?: string | null;
   media_type: string;
   latitude: number;
   longitude: number;
